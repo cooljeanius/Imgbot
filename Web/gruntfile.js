@@ -8,7 +8,7 @@ module.exports = function(grunt) {
   grunt.loadNpmTasks('grunt-contrib-copy')
   grunt.loadNpmTasks('grunt-contrib-watch')
   grunt.loadNpmTasks('grunt-webpack')
-  grunt.loadNpmTasks('grunt-postcss')
+  grunt.loadNpmTasks('@lodder/grunt-postcss')
   grunt.loadTasks('./tasks')
 
   grunt.initConfig({
