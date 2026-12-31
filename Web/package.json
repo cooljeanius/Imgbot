@@ -35,7 +35,6 @@
     "postcss": "^8.5.33",
     "vue": "^3.5.43",
     "vue-hot-reload-api": "^2.3.4",
-    "vue-html-loader": "^1.2.4",
     "vue-loader": "17.4.2",
     "vue-octicon": "^2.1.1",
     "vue-style-loader": "^4.1.3",
