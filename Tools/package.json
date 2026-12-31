@@ -5,7 +5,8 @@
   },
   "overrides": {
     "request": {
-      "form-data": "^2.5.7"
+      "form-data": "^2.5.7",
+      "qs": "6.16.2"
     }
   }
 }
