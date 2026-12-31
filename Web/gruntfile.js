@@ -2,11 +2,10 @@ const webpackConfig = require('./webpack.config')
 
 module.exports = function(grunt) {
   grunt.loadNpmTasks('grunt-contrib-clean')
-  grunt.loadNpmTasks('grunt-markdown')
+  grunt.loadNpmTasks('grunt-contrib-connect')
   grunt.loadNpmTasks('grunt-contrib-less')
   grunt.loadNpmTasks('grunt-contrib-cssmin')
   grunt.loadNpmTasks('grunt-contrib-copy')
-  grunt.loadNpmTasks('grunt-devserver')
   grunt.loadNpmTasks('grunt-contrib-watch')
   grunt.loadNpmTasks('grunt-webpack')
   grunt.loadNpmTasks('grunt-postcss')
@@ -107,10 +106,20 @@ module.exports = function(grunt) {
         }
       }
     },
-    devserver: {
+    connect: {
       dist: {
         options: {
-          base: 'dist'
+          base: 'dist',
+          port: 8888,
+          middleware: (...args) => {
+            const middlewares = args[2]
+            middlewares.unshift((req, res, next) => {
+              res.setHeader('Access-Control-Allow-Origin', '*')
+              res.setHeader('Cache-Control', 'no-cache')
+              next()
+            })
+            return middlewares
+          }
         }
       }
     }
