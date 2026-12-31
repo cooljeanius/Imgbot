@@ -2,5 +2,10 @@
   "name": "imgbot-tools",
   "dependencies": {
     "azure-storage": "^2.10.7"
+  },
+  "overrides": {
+    "request": {
+      "form-data": "^2.5.7"
+    }
   }
 }

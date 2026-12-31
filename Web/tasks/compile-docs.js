@@ -8,7 +8,7 @@ module.exports = grunt => {
     for (const doc of metadata) {
       const mdPath = `../Docs/${doc.slug}.md`
       const md = grunt.file.read(mdPath)
-      doc.html = marked(md)
+      doc.html = marked.parse(md)
       grunt.log.writeln(`File "${mdPath}" compiled`)
     }
 
