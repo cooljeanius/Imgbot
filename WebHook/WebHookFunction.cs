@@ -21,7 +21,7 @@ namespace WebHook
     {
         [FunctionName("WebHookFunction")]
         public static Task<IActionResult> Hook(
-        [HttpTrigger(AuthorizationLevel.Anonymous, "get", "post", Route = "hook")]HttpRequestMessage req,
+        [HttpTrigger(AuthorizationLevel.Anonymous, "get", "post", Route = "hook")] HttpRequestMessage req,
         ILogger logger)
         {
             var storageAccount = CloudStorageAccount.Parse(KnownEnvironmentVariables.AzureWebJobsStorage);
@@ -450,7 +450,7 @@ namespace WebHook
             return rows.Count() != 0;
         }
 
-        private static async Task<(bool isOnAddedPlan, int? allowedPrivate, int? usedPrivate)> IsOnAddedPlan(CloudTable marketplaceTable, string ownerLogin)
+        private static async Task<(bool IsOnAddedPlan, int? AllowedPrivate, int? UsedPrivate)> IsOnAddedPlan(CloudTable marketplaceTable, string ownerLogin)
         {
             var limitedPlans = KnownGitHubs.Plans.Keys.Where(k => KnownGitHubs.Plans[k] >= KnownGitHubs.SmallestLimitPaidPlan);
             string plansQuery = string.Empty;
@@ -480,10 +480,10 @@ namespace WebHook
             var plan = rows?.FirstOrDefault();
             if (plan != null)
             {
-                return (isOnAddedPlan: true, allowedPrivate: plan.AllowedPrivate, usedPrivate: plan.UsedPrivate);
+                return (IsOnAddedPlan: true, AllowedPrivate: plan.AllowedPrivate, UsedPrivate: plan.UsedPrivate);
             }
 
-            return (isOnAddedPlan: false, allowedPrivate: 0, usedPrivate: 0);
+            return (IsOnAddedPlan: false, AllowedPrivate: 0, UsedPrivate: 0);
         }
 
         private static async Task<bool> ShouldOptimize(CloudTable installationTable, string repoName, string installId)

@@ -15,7 +15,7 @@ namespace CompressImagesFunction
     {
         [FunctionName("CompressImagesFunction")]
         public static async Task Trigger(
-            [QueueTrigger("compressimagesmessage")]CompressImagesMessage compressImagesMessage,
+            [QueueTrigger("compressimagesmessage")] CompressImagesMessage compressImagesMessage,
             [Queue("longrunningcompressmessage")] ICollector<CompressImagesMessage> longRunningCompressMessages,
             [Queue("openprmessage")] ICollector<OpenPrMessage> openPrMessages,
             [Queue("compressimagesmessage")] ICollector<CompressImagesMessage> compressImagesMessages,
@@ -43,7 +43,7 @@ namespace CompressImagesFunction
 
         [FunctionName("LongCompressImagesFunction")]
         public static async Task LongTrigger(
-            [QueueTrigger("longrunningcompressmessage")]CompressImagesMessage compressImagesMessage,
+            [QueueTrigger("longrunningcompressmessage")] CompressImagesMessage compressImagesMessage,
             [Queue("openprmessage")] ICollector<OpenPrMessage> openPrMessages,
             [Queue("compressimagesmessage")] ICollector<CompressImagesMessage> compressImagesMessages,
             ILogger logger,

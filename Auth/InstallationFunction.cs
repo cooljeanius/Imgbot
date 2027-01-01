@@ -21,7 +21,7 @@ namespace Auth
 
         [FunctionName("ListInstallationsFunction")]
         public static async Task<HttpResponseMessage> ListAsync(
-            [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "installations")]HttpRequestMessage req)
+            [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "installations")] HttpRequestMessage req)
         {
             var token = req.ReadCookie("token");
             if (token == null)
@@ -60,7 +60,7 @@ namespace Auth
 
         [FunctionName("ListInstallationRepositoriesFunction")]
         public static async Task<HttpResponseMessage> ListRepositoriesAsync(
-            [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "repositories/{installationid}/{page:int}")]HttpRequestMessage req,
+            [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "repositories/{installationid}/{page:int}")] HttpRequestMessage req,
             string installationid,
             int page)
         {
@@ -97,7 +97,7 @@ namespace Auth
 
         [FunctionName("RepositoryFunction")]
         public static async Task<HttpResponseMessage> RepositoryAsync(
-            [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "repositories/{installationid}/repository/{repositoryid}")]HttpRequestMessage req,
+            [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "repositories/{installationid}/repository/{repositoryid}")] HttpRequestMessage req,
             string installationid,
             string repositoryid)
         {
@@ -169,7 +169,7 @@ namespace Auth
 
         [FunctionName("RequestRepositoryCheckFunction")]
         public static async Task<HttpResponseMessage> RequestRepositoryCheckAsync(
-            [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "repositories/check/{installationid}/{repositoryid}/{compress?}")]HttpRequestMessage req,
+            [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "repositories/check/{installationid}/{repositoryid}/{compress?}")] HttpRequestMessage req,
             string installationid,
             string repositoryid,
             string compress)
@@ -263,7 +263,7 @@ namespace Auth
 
         [FunctionName("GetRepositorySettingsFunction")]
         public static async Task<HttpResponseMessage> GetRepositorySettingsAsync(
-            [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "repositories/settings/{installationid}/{repositoryid}")]HttpRequestMessage req,
+            [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "repositories/settings/{installationid}/{repositoryid}")] HttpRequestMessage req,
             string installationid,
             string repositoryid)
         {
@@ -299,7 +299,7 @@ namespace Auth
 
         [FunctionName("SetRepositorySettingsFunction")]
         public static async Task<HttpResponseMessage> SetRepositorySettingsAsync(
-            [HttpTrigger(AuthorizationLevel.Anonymous, "post", "options", Route = "repositories/settings/{installationid}/{repositoryid}")]HttpRequestMessage req,
+            [HttpTrigger(AuthorizationLevel.Anonymous, "post", "options", Route = "repositories/settings/{installationid}/{repositoryid}")] HttpRequestMessage req,
             string installationid,
             string repositoryid)
         {

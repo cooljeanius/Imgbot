@@ -27,7 +27,7 @@ namespace PrPoisonHandler
         [Singleton]
         [FunctionName("PrPoison")]
         public static Task Trigger(
-            [TimerTrigger("0 */30 * * * *", RunOnStartup = true)]TimerInfo timerInfo,
+            [TimerTrigger("0 */30 * * * *", RunOnStartup = true)] TimerInfo timerInfo,
             ILogger logger,
             ExecutionContext context)
         {
