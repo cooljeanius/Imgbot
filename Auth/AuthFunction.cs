@@ -22,7 +22,7 @@ namespace Auth
 
         [FunctionName("SetupFunction")]
         public static HttpResponseMessage Setup(
-            [HttpTrigger(AuthorizationLevel.Anonymous, "get", "post", Route = "setup")]HttpRequestMessage req,
+            [HttpTrigger(AuthorizationLevel.Anonymous, "get", "post", Route = "setup")] HttpRequestMessage req,
             ExecutionContext executionContext)
         {
             var secrets = Secrets.Get(executionContext);
@@ -42,7 +42,7 @@ namespace Auth
 
         [FunctionName("CallbackFunction")]
         public static async Task<HttpResponseMessage> Callback(
-            [HttpTrigger(AuthorizationLevel.Anonymous, "get", "post", Route = "callback")]HttpRequestMessage req,
+            [HttpTrigger(AuthorizationLevel.Anonymous, "get", "post", Route = "callback")] HttpRequestMessage req,
             ExecutionContext executionContext,
             ILogger logger)
         {
@@ -184,7 +184,7 @@ namespace Auth
 
         [FunctionName("IsAuthenticatedFunction")]
         public static HttpResponseMessage IsAuthenticated(
-            [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "isauthenticated")]HttpRequestMessage req)
+            [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "isauthenticated")] HttpRequestMessage req)
         {
             var tokenCookie = req.ReadCookie("token");
             var response = req.CreateResponse();
@@ -197,7 +197,7 @@ namespace Auth
 
         [FunctionName("SignoutFunction")]
         public static HttpResponseMessage Signout(
-            [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "signout")]HttpRequestMessage req)
+            [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "signout")] HttpRequestMessage req)
         {
             var response = req
                 .CreateResponse()

@@ -16,7 +16,7 @@ namespace DeleteBranchFunction
         [Singleton("{InstallationId}")] // https://github.com/Azure/azure-webjobs-sdk/wiki/Singleton#scenarios
         [FunctionName("DeleteBranch")]
         public static async Task Trigger(
-            [QueueTrigger("deletebranchmessage")]DeleteBranchMessage deleteBranchMessage,
+            [QueueTrigger("deletebranchmessage")] DeleteBranchMessage deleteBranchMessage,
             [Table("installation", "{InstallationId}", "{RepoName}")] Installation installation,
             ILogger logger,
             ExecutionContext context)

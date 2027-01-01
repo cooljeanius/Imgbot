@@ -24,7 +24,7 @@ namespace MarketplaceSyncFunction
         [Singleton]
         [FunctionName("MarketplaceSync")]
         public static async Task TimerTrigger(
-            [TimerTrigger("0 0 * * * *", RunOnStartup = true)]TimerInfo timerInfo,
+            [TimerTrigger("0 0 * * * *", RunOnStartup = true)] TimerInfo timerInfo,
             ILogger logger,
             ExecutionContext context)
         {

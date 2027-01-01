@@ -16,7 +16,7 @@ namespace OpenPrFunction
         [Singleton("{InstallationId}")] // https://github.com/Azure/azure-webjobs-sdk/wiki/Singleton#scenarios
         [FunctionName("OpenPr")]
         public static async Task Trigger(
-            [QueueTrigger("openprmessage")]OpenPrMessage openPrMessage,
+            [QueueTrigger("openprmessage")] OpenPrMessage openPrMessage,
             [Table("installation", "{InstallationId}", "{RepoName}")] Installation installation,
             [Table("pull")] ICollector<Pr> prs,
             ILogger logger,

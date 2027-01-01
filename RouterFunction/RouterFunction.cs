@@ -13,7 +13,7 @@ namespace RouterFunction
     {
         [FunctionName("RouterFunction")]
         public static void Run(
-            [QueueTrigger("routermessage")]RouterMessage routerMessage,
+            [QueueTrigger("routermessage")] RouterMessage routerMessage,
             [Table("installation", "{InstallationId}", "{RepoName}")] Installation installation,
             [Table("installation")] ICollector<Installation> installations,
             [Queue("compressimagesmessage")] ICollector<CompressImagesMessage> compressImagesMessages,
